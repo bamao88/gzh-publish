@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# 本地凭证 / 配置
+.env
+config.local.json
+
+# dry-run 预览产物
+*.dry-run.html
+*-preview.html

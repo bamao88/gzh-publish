@@ -1,0 +1,326 @@
+{
+  "id": "ai-pm-assistant-gongzhonghao",
+  "name": "AI PM 小助理公众号封面",
+  "platform": "gongzhonghao",
+  "account": "AI PM 小助理",
+  "intended_use": "Only for the AI PM 小助理 WeChat Official Account.",
+  "version": 3,
+  "canvas": {
+    "width": 1283,
+    "height": 383,
+    "unit": "px"
+  },
+  "rendering": {
+    "rotation_degrees": "CSS/SVG visual degrees; positive means clockwise. The Pillow renderer converts this internally.",
+    "fit": "fill-box",
+    "engine": "skills/platform-publish/assets/gongzhonghao/ai-pm-assistant/generate_cover.py"
+  },
+  "covers": {
+    "article": {
+      "label": "普通文章封面",
+      "base_image": "covers/article-cover-base.png",
+      "cover_type": "article",
+      "description": "AI PM 小助理普通文章封面。左侧长方形用于公众号推荐页，右侧正方形用于私聊/转发卡片。",
+      "usage": "长方形区域用于公众号推荐页封面标题；正方形区域用于私聊/聊天场景封面关键词展示。",
+      "crop_presets": {
+        "pic_crop_235_1": "0_0_0.701481_1",
+        "pic_crop_1_1": "0.701481_0_1_1"
+      },
+      "fields": {
+        "title": "原始文章标题。脚本会拆成 title_primary/title_secondary，并从中提取 keyword_top/keyword_bottom。",
+        "title_primary": "左侧长方形上方标题段；通常由 title 自动拆分，目标不超过 10 个中文等效字符。",
+        "title_secondary": "左侧长方形下方标题段；通常由 title 自动拆分，目标不超过 10 个中文等效字符，可做轻度语义压缩。",
+        "keyword_top": "右侧正方形上方关键词；单个英文词，或不超过 3 个中文字符。",
+        "keyword_bottom": "右侧正方形下方关键词；单个英文词，或不超过 3 个中文字符。"
+      },
+      "input_rules": {
+        "title": {
+          "required": true,
+          "processing": [
+            "优先按冒号、破折号、竖线等标题分隔符切成上下两段。",
+            "每段目标不超过 10 个中文等效字符；英文词不拆字母，按整词保留。",
+            "第二段允许做轻度语义压缩，例如“那一层到底在干什么”可压成“那层在干嘛”。",
+            "如果用户明确提供 title_primary/title_secondary，优先使用用户提供值。"
+          ]
+        },
+        "keywords": {
+          "required": false,
+          "processing": [
+            "正方形区域展示 2 个关键词。",
+            "每个关键词只能是单个英文词，或不超过 3 个中文字符。",
+            "优先提取标题里的英文专名；第二关键词优先取 AI/产品/技术名词，如模型、智能体、提示词、框架、工具等。",
+            "如果用户明确提供 keyword_top/keyword_bottom，优先使用用户提供值。"
+          ]
+        }
+      },
+      "text_slots": [
+        {
+          "id": "title_primary",
+          "source": "title_primary",
+          "label": "上方标题段",
+          "x": 72,
+          "y": 96,
+          "width": 760,
+          "height": 112,
+          "padding": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "font": "Source Han Serif CN Heavy",
+          "font_alias": "思源宋体粗体",
+          "font_status": "bundled_from_local_cache",
+          "font_file": "fonts/SourceHanSerifCN-Heavy.otf",
+          "font_fallback": "PingFang SC",
+          "font_weight": 900,
+          "min_font_size": 42,
+          "max_font_size": 112,
+          "fill": {
+            "type": "solid",
+            "color": "#000000"
+          },
+          "align": "center",
+          "vertical_align": "middle",
+          "fit": "fill-box"
+        },
+        {
+          "id": "title_secondary",
+          "source": "title_secondary",
+          "label": "下方标题段",
+          "x": 105,
+          "y": 194,
+          "width": 720,
+          "height": 96,
+          "padding": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "font": "Source Han Serif CN Heavy",
+          "font_alias": "思源宋体粗体",
+          "font_status": "bundled_from_local_cache",
+          "font_file": "fonts/SourceHanSerifCN-Heavy.otf",
+          "font_fallback": "PingFang SC",
+          "font_weight": 900,
+          "min_font_size": 42,
+          "max_font_size": 78,
+          "fill": {
+            "type": "solid",
+            "color": "#000000"
+          },
+          "align": "center",
+          "vertical_align": "middle",
+          "fit": "fill-box"
+        },
+        {
+          "id": "keyword_top",
+          "source": "keyword_top",
+          "label": "右上关键词",
+          "x": 942,
+          "y": 92,
+          "width": 300,
+          "height": 92,
+          "padding": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "font": "Source Han Serif CN Heavy",
+          "font_alias": "思源宋体粗体",
+          "font_status": "bundled_from_local_cache",
+          "font_file": "fonts/SourceHanSerifCN-Heavy.otf",
+          "font_fallback": "PingFang SC",
+          "font_weight": 900,
+          "min_font_size": 34,
+          "max_font_size": 72,
+          "fill": {
+            "type": "solid",
+            "color": "#000000"
+          },
+          "align": "center",
+          "vertical_align": "middle",
+          "fit": "fill-box"
+        },
+        {
+          "id": "keyword_bottom",
+          "source": "keyword_bottom",
+          "label": "右下关键词",
+          "x": 942,
+          "y": 190,
+          "width": 300,
+          "height": 112,
+          "padding": {
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "bottom": 0
+          },
+          "font": "Source Han Serif CN Heavy",
+          "font_alias": "思源宋体粗体",
+          "font_status": "bundled_from_local_cache",
+          "font_file": "fonts/SourceHanSerifCN-Heavy.otf",
+          "font_fallback": "PingFang SC",
+          "font_weight": 900,
+          "min_font_size": 34,
+          "max_font_size": 108,
+          "fill": {
+            "type": "solid",
+            "color": "#000000"
+          },
+          "align": "center",
+          "vertical_align": "middle",
+          "fit": "fill-box"
+        }
+      ]
+    },
+    "daily": {
+      "label": "AI PM 日报封面",
+      "base_image": "covers/daily-cover-base.png",
+      "cover_type": "daily",
+      "description": "AI PM 小助理日报封面。只填日期，左右两个红色日期牌展示同一个日期。",
+      "usage": "日报封面只填日期，左右两个红色日期牌内容保持一致。",
+      "fields": {
+        "date": "日报日期。使用 M月D日，例如 5月26日；也可输入 YYYY-MM-DD，脚本会自动转换。"
+      },
+      "input_rules": {
+        "date": {
+          "required": true,
+          "format": "M月D日",
+          "examples": [
+            "5月26日",
+            "11月23日"
+          ],
+          "processing": [
+            "输入 YYYY-MM-DD 时自动转成 M月D日。",
+            "输入 M月D号 时自动转成 M月D日。",
+            "不传 date 时使用当天日期。"
+          ]
+        }
+      },
+      "text_slots": [
+        {
+          "id": "date_right",
+          "source": "date",
+          "label": "右侧日期牌",
+          "x": 1136.88,
+          "y": 171.198,
+          "width": 98.6501,
+          "height": 33.6501,
+          "rotation": 8,
+          "padding": {
+            "left": 4,
+            "right": 4,
+            "top": 1,
+            "bottom": 1
+          },
+          "font": "Source Han Sans SC Heavy",
+          "font_alias": "思源黑体超粗体",
+          "font_file": "fonts/SourceHanSansSC-Heavy.otf",
+          "font_fallback": "PingFang SC",
+          "font_weight": 900,
+          "min_font_size": 16,
+          "max_font_size": 24,
+          "fill": {
+            "type": "solid",
+            "color": "#ffffff"
+          },
+          "align": "center",
+          "vertical_align": "middle",
+          "fit": "shrink-to-fit"
+        },
+        {
+          "id": "date_left",
+          "source": "date",
+          "label": "左侧日期牌",
+          "x": 34.2121,
+          "y": 220.078,
+          "width": 98.6501,
+          "height": 33.6501,
+          "rotation": -14,
+          "padding": {
+            "left": 4,
+            "right": 4,
+            "top": 1,
+            "bottom": 1
+          },
+          "font": "Source Han Sans SC Heavy",
+          "font_alias": "思源黑体超粗体",
+          "font_file": "fonts/SourceHanSansSC-Heavy.otf",
+          "font_fallback": "PingFang SC",
+          "font_weight": 900,
+          "min_font_size": 16,
+          "max_font_size": 24,
+          "fill": {
+            "type": "solid",
+            "color": "#ffffff"
+          },
+          "align": "center",
+          "vertical_align": "middle",
+          "fit": "shrink-to-fit"
+        }
+      ]
+    }
+  },
+  "fonts": [
+    {
+      "label": "思源宋体粗体",
+      "family": "Source Han Serif CN Heavy",
+      "alias": "思源宋体 CN Heavy",
+      "role": "regular article title and square keywords",
+      "required": true,
+      "status": "bundled_from_local_cache",
+      "bundled_file": "fonts/SourceHanSerifCN-Heavy.otf",
+      "source_page": "https://github.com/adobe-fonts/source-han-serif/releases/tag/2.001R",
+      "source_url": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/SimplifiedChinese/SourceHanSerifSC-Heavy.otf",
+      "license": "SIL Open Font License 1.1",
+      "license_note": "Source Han Serif CN Heavy, bundled under SIL OFL 1.1 for cover generation.",
+      "fallback": "PingFang SC, Alibaba PuHuiTi 3 85 Bold, or Source Han Sans SC Heavy if Source Han Serif CN Heavy is unavailable",
+      "preferred_files": [
+        "SourceHanSerifCN-Heavy.otf",
+        "SourceHanSerifSC-Heavy.otf",
+        "SourceHanSerifCN-Bold.otf"
+      ]
+    },
+    {
+      "label": "思源黑体超粗体",
+      "family": "Source Han Sans SC Heavy",
+      "role": "daily date labels and fallback title font",
+      "required": true,
+      "status": "bundled_from_official_source",
+      "bundled_file": "fonts/SourceHanSansSC-Heavy.otf",
+      "source_page": "https://github.com/adobe-fonts/source-han-sans/releases/tag/2.005R",
+      "source_url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/2.005R/OTF/SimplifiedChinese/SourceHanSansSC-Heavy.otf",
+      "license": "SIL Open Font License 1.1",
+      "preferred_files": [
+        "SourceHanSansCN-Heavy.ttf",
+        "SourceHanSansSC-Heavy.otf"
+      ]
+    },
+    {
+      "label": "阿里巴巴普惠体",
+      "family": "Alibaba PuHuiTi",
+      "role": "fallback cover font",
+      "required": false,
+      "status": "bundled_from_official_source",
+      "bundled_file": "fonts/AlibabaPuHuiTi-3-85-Bold.ttf",
+      "source_page": "https://www.alibabafonts.com/",
+      "source_url": "https://fonts.alibabadesign.com/AlibabaPuHuiTi-3/AlibabaPuHuiTi-3-85-Bold/AlibabaPuHuiTi-3-85-Bold.ttf",
+      "license_note": "Official Alibaba Fonts site describes Alibaba PuHuiTi as free for commercial use; keep this source URL with the bundled file.",
+      "preferred_files": [
+        "AlibabaPuHuiTi-3-85-Bold.ttf",
+        "AlibabaPuHuiTi-3-75-SemiBold.ttf",
+        "Alibaba-PuHuiTi-Bold.ttf"
+      ],
+      "local_candidate_found": null
+    }
+  ],
+  "notes": [
+    "This cover kit is for WeChat Official Account horizontal covers only.",
+    "Do not use this kit for Xiaohongshu card covers.",
+    "Bundled font files must keep their source URL and license notes with this kit.",
+    "SourceHanSerifCN-Heavy.otf is bundled for the regular article cover text."
+  ]
+}
